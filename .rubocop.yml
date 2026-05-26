@@ -1,8 +1,32 @@
+plugins:
+  - rubocop-minitest
+  - rubocop-rake
+
 AllCops:
   TargetRubyVersion: 3.1
+  SuggestExtensions: false
+  NewCops: enable
 
 Style/StringLiterals:
   EnforcedStyle: single_quotes
 
 Style/StringLiteralsInInterpolation:
   EnforcedStyle: double_quotes
+
+Layout/LineLength:
+  Max: 80
+
+Layout/MultilineMethodCallIndentation:
+  EnforcedStyle: indented
+
+Metrics/BlockLength:
+  Exclude:
+    - 'Rakefile'
+
+Metrics/ClassLength:
+  Enabled: false
+
+# Gem is distributed via GitHub only and never pushed to rubygems.org
+# (allowed_push_host is set to 'none' in the gemspec).
+Gemspec/RequireMFA:
+  Enabled: false

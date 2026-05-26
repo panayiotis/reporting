@@ -5,10 +5,17 @@ source 'https://rubygems.org'
 # Specify your gem's dependencies in reporting.gemspec
 gemspec
 
-gem 'rake', '~> 13.0'
+group :development, :test do
+  gem 'rake', '~> 13.0'
+end
 
-gem 'minitest', '~> 5.16'
+group :test do
+  gem 'minitest', '~> 5.16'
+end
 
-gem 'rubocop', '~> 1.21'
-
-gem 'yard', '~> 0.9.44', group: :development
+group :development do
+  gem 'rubocop', '~> 1.21'
+  gem 'rubocop-minitest', '~> 0.39'
+  gem 'rubocop-rake', '~> 0.7'
+  gem 'yard', '~> 0.9.44'
+end
