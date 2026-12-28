@@ -30,6 +30,18 @@ describe Reporting::Render do
       _(render.quarto_script).must_include '--no-cache'
     end
 
+    it 'renders a single format and keeps the intermediate markdown' do
+      _(render.quarto_script).wont_include 'gfm'
+      _(render.quarto_script).must_include '--metadata keep-md:true'
+    end
+
+    it 'copies the intermediate markdown to the doc path' do
+      _(render.quarto_script).must_include(
+        '-name "draft.html.md" -exec cp {} ' \
+        'doc/test/draft/default/report.md'
+      )
+    end
+
     it 'passes report_params as --execute-param flags' do
       _(render.quarto_script).must_include '--execute-param "param_a:value_a"'
       _(render.quarto_script).must_include '--execute-param "param_b:value_b"'

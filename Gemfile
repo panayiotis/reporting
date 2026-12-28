@@ -19,3 +19,7 @@ group :development do
   gem 'rubocop-rake', '~> 0.7'
   gem 'yard', '~> 0.9.44'
 end
+
+gem "irb", "~> 1.18", :group => :development
+
+gem "amazing_print", "~> 2.0"

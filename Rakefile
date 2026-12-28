@@ -40,7 +40,7 @@ namespace :docs do
           .to_set
 
         attr_methods, regular_methods = all_methods.partition do |m|
-          attr_reader_names.include?(m.name)
+          m.scope == :instance && attr_reader_names.include?(m.name)
         end
 
         unless attr_methods.empty?

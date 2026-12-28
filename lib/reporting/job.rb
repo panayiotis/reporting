@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'pathname'
+
 module Reporting
   # Abstract base class shared by all reporting jobs.
   #
@@ -7,6 +9,21 @@ module Reporting
   # and container image name — and derives sensible defaults from the
   # working directory so callers rarely need to supply them explicitly.
   class Job
+    # Walks up from `ENV['PWD']` until it finds a directory containing a
+    # `.git` directory, and memoizes the result.
+    #
+    # @return [String] absolute path to the project root
+    # @raise [RuntimeError] when no `.git` directory is found
+    def self.project_path
+      @@project_path ||= begin
+        current = Pathname.new(ENV.fetch('PWD', Dir.pwd))
+        until current == Pathname.new('/')
+          break current.to_s if current.join('.git').directory?
+          current = current.parent
+        end || raise("No .git directory found in #{Pathname.pwd} or its parents")
+      end
+    end
+
     # @return [String] short identifier for the project
     attr_reader :project_name
 
@@ -17,13 +34,13 @@ module Reporting
     attr_reader :project_path
 
     # @param project_path [String] path to the project directory;
-    #   defaults to `ENV['PWD']`
+    #   defaults to {Job.project_path} (the nearest ancestor with a `.git`)
     # @param project_name [String] short project identifier;
     #   defaults to the basename of *project_path*
     # @param image_name [String] container image name;
     #   defaults to *project_name*
     def initialize(
-      project_path: ENV.fetch('PWD', Dir.pwd),
+      project_path: Job.project_path,
       project_name: nil,
       image_name: nil
     )
